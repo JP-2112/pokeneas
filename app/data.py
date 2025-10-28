@@ -8,15 +8,33 @@ def s3_url(key: str) -> str:
             return f"https://{S3_BUCKET}.s3.amazonaws.com/{key}"
         return f"https://{S3_BUCKET}.s3.{S3_REGION}.amazonaws.com/{key}"
     return PLACEHOLDER
+
 POKENEAS = [
-    {"id":1,"nombre":"Arequipeon","altura":1.2,"habilidad":"Dulce Pegajoso","imagen_key":"arequipeon.png","frase":"La dulzura siempre encuentra su camino."},
-    {"id":2,"nombre":"Silleton","altura":1.7,"habilidad":"Carga Floral","imagen_key":"silleton.png","frase":"Las flores cuentan historias de resistencia."},
-    {"id":3,"nombre":"Trovador","altura":1.5,"habilidad":"Rima Crit","imagen_key":"trovador.png","frase":"La mejor defensa es una buena copla."},
-    {"id":4,"nombre":"Montanero","altura":1.8,"habilidad":"Pulmon de Altura","imagen_key":"montanero.png","frase":"Donde otros se cansan, yo apenas empiezo."},
-    {"id":5,"nombre":"Guayabai","altura":0.9,"habilidad":"Aroma Vital","imagen_key":"guayabai.png","frase":"Un aroma que despierta el animo."},
-    {"id":6,"nombre":"Cafetal","altura":1.1,"habilidad":"Shot Espresso","imagen_key":"cafetal.png","frase":"La energia del grano, directo al corazon."},
-    {"id":7,"nombre":"Arrierox","altura":1.6,"habilidad":"Mula de Carga","imagen_key":"arrierox.png","frase":"Camino largo, paso firme."},
+    {"id": 1, "nombre": "Pikachu",    "altura": 0.4, "habilidad": "Static",
+     "imagen_key": "pikachu.png",    "frase": "¡Pika pika! La chispa nunca falta."},
+
+    {"id": 2, "nombre": "Charmander", "altura": 0.6, "habilidad": "Blaze",
+     "imagen_key": "charmander.png", "frase": "La llama crece con la voluntad."},
+
+    {"id": 3, "nombre": "Squirtle",   "altura": 0.5, "habilidad": "Torrent",
+     "imagen_key": "squirtle.png",   "frase": "Fluye, adapta y vence."},
+
+    {"id": 4, "nombre": "Bulbasaur",  "altura": 0.7, "habilidad": "Overgrow",
+     "imagen_key": "bulbasaur.png",  "frase": "La raíz del éxito es la paciencia."},
+
+    {"id": 5, "nombre": "Eevee",      "altura": 0.3, "habilidad": "Adaptability",
+     "imagen_key": "eevee.png",      "frase": "Cambiar es la mejor estrategia."},
+
+    {"id": 6, "nombre": "Jigglypuff", "altura": 0.5, "habilidad": "Cute Charm",
+     "imagen_key": "jigglypuff.png", "frase": "Duerme hoy, brilla mañana."},
+
+    {"id": 7, "nombre": "Gengar",     "altura": 1.5, "habilidad": "Cursed Body",
+     "imagen_key": "gengar.png",     "frase": "En la sombra también hay poder."},
+
+    {"id": 8, "nombre": "Snorlax",    "altura": 2.1, "habilidad": "Thick Fat",
+     "imagen_key": "snorlax.png",    "frase": "La calma es una fortaleza."},
 ]
+
 def with_image_url(p):
     p = p.copy()
     p["imagen"] = s3_url(p["imagen_key"])
